@@ -128,4 +128,12 @@ ocn_privacy.ocmod/
   catalog/view/template/other/consent.twig
 ```
 
-Архив для «Расширения → Установщик»: содержимое `ocn_privacy.ocmod/` в zip с именем `ocn_privacy.ocmod.zip`.
+## Сборка
+
+Архив для «Расширения → Установщик» появляется рядом с пакетом: `dist/ocn_privacy.ocmod.zip`. В корне архива `install.json`, без обёртки `upload/`. Сборщику нужен только каталог `ocn/privacy`.
+
+```text
+php ocn/privacy/build.php
+```
+
+Сборщик проверяет код пакета, номер по SemVer и блок `compatibility` в `install.json`, отсутствие ссылок на файлы темы и других пакетов (кроме кода темы в модели переноса) и обязательные файлы архива. Их список — в `build.php`: новый файл пакета добавляйте и туда.
