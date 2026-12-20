@@ -13,6 +13,11 @@ namespace Opencart\Admin\Controller\Extension\OcnPrivacy\Other;
  * @package Opencart\Admin\Controller\Extension\OcnPrivacy\Other
  */
 class Privacy extends \Opencart\System\Engine\Controller {
+	private const ROUTE = 'extension/ocn_privacy/other/privacy';
+	private const HISTORY_KIND = 'privacy';
+	private const HISTORY_SOURCE = ['type' => 'setting', 'group' => 'other_privacy', 'stores' => false];
+	private const SETUP = ['legacy_kinds' => [self::HISTORY_KIND]];
+
 	/**
 	 * Index
 	 *
@@ -20,6 +25,21 @@ class Privacy extends \Opencart\System\Engine\Controller {
 	 */
 	public function index(): void {
 		$this->load->language('extension/ocn_privacy/other/privacy');
+		$this->load->language('extension/ocn_privacy/kit/settings_history');
+
+		$data['can_modify'] = $this->user->hasPermission('modify', self::ROUTE);
+
+		if ($data['can_modify']) {
+			$this->load->model('extension/ocn_privacy/kit/setup');
+			$this->model_extension_ocn_privacy_kit_setup->ensure(self::SETUP);
+			$view = DIR_EXTENSION . 'ocn_privacy/admin/view/';
+			$data['settings_history_url'] = $this->url->link(self::ROUTE . '.settingsHistory', 'user_token=' . $this->session->data['user_token']);
+			$data['settings_history_revision'] = filemtime($view . 'javascript/kit/settings-history.js');
+			$this->document->addStyle('../extension/ocn_privacy/admin/view/stylesheet/kit/settings-history.css?v=' . filemtime($view . 'stylesheet/kit/settings-history.css'));
+		}
+
+		$this->load->model('extension/ocn_privacy/kit/version');
+		$data['version_panel'] = $this->model_extension_ocn_privacy_kit_version->panel(self::ROUTE);
 
 		$this->document->setTitle($this->language->get('heading_title'));
 
@@ -46,7 +66,7 @@ class Privacy extends \Opencart\System\Engine\Controller {
 		$data['export'] = $this->url->link('extension/ocn_privacy/other/privacy.export', 'user_token=' . $this->session->data['user_token']);
 
 		// A store that moved from the Privacy built into AI Simple: the events and permissions come over once.
-		if ($this->user->hasPermission('modify', 'extension/ocn_privacy/other/privacy')) {
+		if ($data['can_modify']) {
 			$this->load->model('extension/ocn_privacy/migrate');
 
 			$this->model_extension_ocn_privacy_migrate->run($this->getPackageConfig());
@@ -119,6 +139,9 @@ class Privacy extends \Opencart\System\Engine\Controller {
 
 			$this->load->model('setting/setting');
 
+			$this->load->model('extension/ocn_privacy/kit/settings_history');
+			$before = $this->model_extension_ocn_privacy_kit_settings_history->read(self::HISTORY_KIND, 0, self::HISTORY_SOURCE);
+
 			$this->model_setting_setting->editSetting('other_privacy', [
 				'other_privacy_status'                 => !empty($this->request->post['other_privacy_status']) ? '1' : '0',
 				'other_privacy_opencart'               => !empty($this->request->post['other_privacy_opencart']) ? '1' : '0',
@@ -127,6 +150,7 @@ class Privacy extends \Opencart\System\Engine\Controller {
 				'other_privacy_policy_information_id'  => (string)(int)($this->request->post['other_privacy_policy_information_id'] ?? 0),
 				'other_privacy_consent_form'           => $forms
 			]);
+			$this->model_extension_ocn_privacy_kit_settings_history->record(self::HISTORY_KIND, 0, $before, self::HISTORY_SOURCE);
 
 			// Promotion blocks fetched while the connection was on stay in the cache for a day.
 			$this->cache->delete('promotion');
@@ -136,6 +160,24 @@ class Privacy extends \Opencart\System\Engine\Controller {
 
 		$this->response->addHeader('Content-Type: application/json');
 		$this->response->setOutput(json_encode($json));
+	}
+
+	public function settingsHistory(): void {
+		$this->load->model('extension/ocn_privacy/kit/settings_history');
+		$this->model_extension_ocn_privacy_kit_settings_history->handle(self::HISTORY_KIND, self::HISTORY_SOURCE + [
+			'validate' => fn(array $data, int $id): array => !empty($data['other_privacy_consent_status']) && !(int)($data['other_privacy_consent_information_id'] ?? 0)
+				? [$this->language->get('error_consent_information')] : [],
+			'write' => function (array $settings, int $id): void {
+				$this->load->model('setting/setting');
+				$this->model_setting_setting->editSetting('other_privacy', $settings, $id);
+				$this->cache->delete('promotion');
+			}
+		]);
+	}
+
+	public function release(): void {
+		$this->load->model('extension/ocn_privacy/kit/version');
+		$this->model_extension_ocn_privacy_kit_version->endpoint(self::ROUTE);
 	}
 
 	/**
@@ -337,6 +379,9 @@ class Privacy extends \Opencart\System\Engine\Controller {
 			return;
 		}
 
+		$this->load->model('extension/ocn_privacy/kit/setup');
+		$this->model_extension_ocn_privacy_kit_setup->install(self::SETUP);
+
 		$config = $this->getPackageConfig();
 
 		// One event per code with the action of this package, also over the events of the Privacy built into AI Simple.
@@ -382,6 +427,9 @@ class Privacy extends \Opencart\System\Engine\Controller {
 		if (!$this->user->hasPermission('modify', 'extension/other')) {
 			return;
 		}
+
+		$this->load->model('extension/ocn_privacy/kit/setup');
+		$this->model_extension_ocn_privacy_kit_setup->uninstall();
 
 		$this->load->model('setting/event');
 

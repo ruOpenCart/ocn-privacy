@@ -1,6 +1,7 @@
 <?php
 // Heading
 $_['heading_title']             = 'OCN: Privacy';
+$_['tab_version'] = 'Version';
 
 // Text
 $_['text_extension']            = 'Extensions';
