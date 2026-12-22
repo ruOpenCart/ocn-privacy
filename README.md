@@ -1,5 +1,13 @@
 # OCN: Приватность для OpenCart 4.1
 
+> **Вы используете это ПО на свой страх и риск. Автор не несёт никакой ответственности**
+>
+> Замена текстов или настроек может изменить сбор согласий покупателей. Сначала проверьте действие на тестовом магазине. Применяйте изменения в действующем магазине, только если понимаете последствия. Перед опасной операцией сделайте независимую резервную копию файлов и базы данных.
+>
+> **You use this software at your own risk. The author accepts no liability whatsoever.**
+>
+> Replacing texts or settings can change how customer consent is collected. Test the action on a test store first. Proceed on a live store only if you understand the consequences. Make an independent backup of the files and database before any destructive action.
+
 [Версия 1.0.0](CHANGELOG.md) · OpenCart 4.1.0.4 · PHP от 8.1 · `ocn_privacy.ocmod.zip`
 
 Расширение «Приватность» (Расширения → Расширения, тип «Другие») для OpenCart 4.1.0.4. Связь с opencart.com, согласие на обработку персональных данных по 152-ФЗ, баннер о cookie и предупреждение о зарубежных счётчиках. Всё работает на событиях, ядро и шаблоны темы не меняются.

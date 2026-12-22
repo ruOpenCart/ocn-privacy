@@ -3,10 +3,12 @@ namespace Opencart\Admin\Model\Extension\OcnPrivacy\Kit;
 
 use Opencart\System\Library\Extension\OcnPrivacy\Kit\Package;
 use Opencart\System\Library\Extension\OcnPrivacy\Kit\Release;
+use Opencart\System\Library\Extension\OcnPrivacy\Kit\Risk;
 use Opencart\System\Library\Extension\OcnPrivacy\Kit\Version as SemVer;
 
 require_once DIR_EXTENSION . 'ocn_privacy/system/library/kit/package.php';
 require_once DIR_EXTENSION . 'ocn_privacy/system/library/kit/release.php';
+require_once DIR_EXTENSION . 'ocn_privacy/system/library/kit/risk.php';
 
 /**
  * "Version" tab of a package editor: product version, compatibility, GitHub releases and in-place update.
@@ -72,6 +74,10 @@ class Version extends \Opencart\System\Engine\Model {
 	}
 
 	private function result(string $route, bool $install): array {
+		if ($install && !Risk::acknowledged($this->request)) {
+			return ['error' => $this->language->get('ocn_privacy_version_error_risk')];
+		}
+
 		$package = Package::current();
 		$config = $package->release();
 

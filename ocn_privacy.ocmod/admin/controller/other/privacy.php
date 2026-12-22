@@ -105,6 +105,7 @@ class Privacy extends \Opencart\System\Engine\Controller {
 		// The settings page always checks anew and refreshes what the dashboard shows.
 		$data['counters'] = $this->getForeignCounters(true);
 
+		$data['ocn_notice'] = (require DIR_EXTENSION . 'ocn_privacy/system/library/kit/notice.php')((string)$this->config->get('config_language_admin'));
 		$data['header'] = $this->load->controller('common/header');
 		$data['column_left'] = $this->load->controller('common/column_left');
 		$data['footer'] = $this->load->controller('common/footer');
@@ -360,6 +361,7 @@ class Privacy extends \Opencart\System\Engine\Controller {
 
 		$data['back'] = $this->url->link('extension/ocn_privacy/other/privacy', 'user_token=' . $this->session->data['user_token']);
 
+		$data['ocn_notice'] = (require DIR_EXTENSION . 'ocn_privacy/system/library/kit/notice.php')((string)$this->config->get('config_language_admin'));
 		$data['header'] = $this->load->controller('common/header');
 		$data['column_left'] = $this->load->controller('common/column_left');
 		$data['footer'] = $this->load->controller('common/footer');
@@ -490,6 +492,7 @@ class Privacy extends \Opencart\System\Engine\Controller {
 
 		$data['text_notice'] = sprintf($this->language->get('text_notice'), $this->url->link('extension/ocn_privacy/other/privacy', 'user_token=' . $this->session->data['user_token']));
 
+		$data['ocn_notice'] = (require DIR_EXTENSION . 'ocn_privacy/system/library/kit/notice.php')((string)$this->config->get('config_language_admin'));
 		$data['header'] = $this->load->controller('common/header');
 		$data['column_left'] = $this->load->controller('common/column_left');
 		$data['footer'] = $this->load->controller('common/footer');
