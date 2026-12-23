@@ -1,4 +1,6 @@
-# OCN: Приватность для OpenCart 4.1
+# <img src="images/icon.png" width="40" height="40" align="absmiddle" alt=""> OCN: Приватность для OpenCart 4.1
+
+![OCN — Приватность для OpenCart 4.1](images/banner.png)
 
 > **Вы используете это ПО на свой страх и риск. Автор не несёт никакой ответственности**
 >
