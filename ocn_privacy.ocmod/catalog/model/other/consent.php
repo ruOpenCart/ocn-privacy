@@ -44,7 +44,8 @@ class Consent extends \Opencart\System\Engine\Model {
 			return (int)$query->row['consent_text_id'];
 		}
 
-		$this->db->query("INSERT INTO `" . DB_PREFIX . "ocn_consent_text` SET `information_id` = '" . (int)$data['information_id'] . "', `language_id` = '" . (int)$this->config->get('config_language_id') . "', `label` = '" . $this->db->escape($data['label']) . "', `title` = '" . $this->db->escape($data['title']) . "', `description` = '" . $this->db->escape($data['description']) . "', `hash` = '" . $this->db->escape($hash) . "', `date_added` = NOW()");
+		// Another checkout can insert this text after the lookup. Return its ID without changing the snapshot.
+		$this->db->query("INSERT INTO `" . DB_PREFIX . "ocn_consent_text` SET `information_id` = '" . (int)$data['information_id'] . "', `language_id` = '" . (int)$this->config->get('config_language_id') . "', `label` = '" . $this->db->escape($data['label']) . "', `title` = '" . $this->db->escape($data['title']) . "', `description` = '" . $this->db->escape($data['description']) . "', `hash` = '" . $this->db->escape($hash) . "', `date_added` = NOW() ON DUPLICATE KEY UPDATE `consent_text_id` = LAST_INSERT_ID(`consent_text_id`)");
 
 		return $this->db->getLastId();
 	}
