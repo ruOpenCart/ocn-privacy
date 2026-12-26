@@ -10,7 +10,7 @@
 >
 > Replacing texts or settings can change how customer consent is collected. Test the action on a test store first. Proceed on a live store only if you understand the consequences. Make an independent backup of the files and database before any destructive action.
 
-[Версия 1.0.0](CHANGELOG.md) · OpenCart 4.1.0.4 · PHP от 8.1 · `ocn_privacy.ocmod.zip`
+[Версия 1.0.1](CHANGELOG.md) · OpenCart 4.1.0.4 · PHP от 8.1 · `ocn_privacy.ocmod.zip`
 
 Расширение «Приватность» (Расширения → Расширения, тип «Другие») для OpenCart 4.1.0.4. Связь с opencart.com, согласие на обработку персональных данных по 152-ФЗ, баннер о cookie и предупреждение о зарубежных счётчиках. Всё работает на событиях, ядро и шаблоны темы не меняются.
 
